@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animated Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+      background: #0d0d0d;
+      color: #fff;
+    }
+
+    /* Cube Loader */
+    #loader {
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      background: #0d0d0d;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+    }
+
+    .cube {
+      width: 40px;
+      height: 40px;
+      position: relative;
+      transform: rotateZ(45deg);
+    }
+
+    .cube div {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #00ffff;
+      animation: cubeAnim 1.2s infinite ease-in-out;
+    }
+
+    .cube div:nth-child(2) {
+      animation-delay: -0.6s;
+    }
+
+    @keyframes cubeAnim {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(0.5);
+        opacity: 0.3;
+      }
+    }
+
+    video#bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      filter: brightness(0.3);
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      animation: slideDown 1s ease forwards;
+    }
+
+    header h1 {
+      color: #00ffff;
+      font-size: 1.8em;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 20px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #00ffff;
+    }
+
+    @keyframes slideDown {
+      0% { transform: translateY(-100%); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 100px 20px 40px;
+    }
+
+    main h1 {
+      font-size: 3em;
+      color: #00ffff;
+      margin-bottom: 20px;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    main p {
+      font-size: 1.2em;
+      max-width: 600px;
+      margin-bottom: 40px;
+      animation: fadeInUp 1.5s ease-out;
+    }
+
+    .profile-image {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 20px 0;
+      animation: zoomIn 2s ease-out;
+    }
+
+    .profile-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .section {
+      padding: 60px 20px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .section h2 {
+      color: #00ffff;
+      margin-bottom: 20px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 12px;
+      transition: transform 0.3s;
+      backdrop-filter: blur(10px);
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+    }
+
+    @keyframes fadeInUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav a {
+        margin: 10px 10px 0 0;
+        display: inline-block;
+      }
+
+      main h1 {
+        font-size: 2em;
+      }
+
+      main p {
+        font-size: 1em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loader -->
+  <div id="loader">
+    <div class="cube">
+      <div></div>
+      <div></div>
+    </div>
+  </div>
+
+  <!-- Background Video -->
+  <video autoplay muted loop id="bg-video">
+    <source src="background.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+  <!-- Header -->
+  <header>
+    <h1>UMER PORTFOLIO</h1>
+
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <h1>Hello, I'm UMER</h1>
+    <p>A passionate developer who loves to build websites.</p>
+    <div class="profile-image">
+      <img src="profile.jpg" alt="Alex Profile Picture">
+    </div>
+  </main>
+
+  <!-- Projects Section -->
+  <section class="section" id="projects">
+    <h2>Featured Projects</h2>
+    <div class="projects">
+      <div class="project-card">make this project only for demo</div>
+      <div class="project-card">i can also make an E-commerce store</div>
+      <div class="project-card">can make any type of websites</div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section" id="contact">
+    <h2>Contact Me</h2>
+    <p>wa.me:03240424268 </p>
+  </section>
+  <div style="text-align: center; margin: 2rem 0;"></div>
+  <a href="./contact.html" style="
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: #004080;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: background 0.3s ease;">
+   CONTACT US
+  </a>
+  </div>
+  <a href="about us.html" style="
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: #004080;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: background 0.3s ease;">
+   previous page
+  </a>
+   <br>
+   <br>
+   <br>
+   <p>.</p>
+  <script>
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('loader');
+      loader.style.transition = 'opacity 1s ease';
+      loader.style.opacity = '0';
+      setTimeout(() => loader.style.display = 'none', 1000);
+    });
+  </script>
+</body>
+</html>
